@@ -1,24 +1,35 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "MEMOMARI · tarefas para nós duas" },
+      { name: "description", content: "Um lugar calmo para organizar o dia, a semana e as tarefas a dois." },
+      { property: "og:title", content: "MEMOMARI" },
+      { property: "og:description", content: "Um lugar calmo para organizar o dia, a semana e as tarefas a dois." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) navigate({ to: "/hoje", replace: true });
+    });
+  }, [navigate]);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center">
+      <img src="/icon-192.png" alt="" width={96} height={96} className="rounded-3xl shadow-float" />
+      <h1 className="mt-8 text-4xl">MEMOMARI</h1>
+      <p className="mt-3 text-muted-foreground">Um lugar calmo para o dia de vocês duas. Uma coisa de cada vez.</p>
+      <Button asChild className="mt-10 h-12 w-full rounded-full text-base">
+        <Link to="/auth">Entrar</Link>
+      </Button>
     </div>
   );
 }

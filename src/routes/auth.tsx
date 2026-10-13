@@ -1,0 +1,99 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+export const Route = createFileRoute("/auth")({
+  head: () => ({
+    meta: [
+      { title: "Entrar · MEMOMARI" },
+      { name: "description", content: "Entre ou crie sua conta no MEMOMARI." },
+      { property: "og:title", content: "Entrar · MEMOMARI" },
+      { property: "og:description", content: "Entre ou crie sua conta no MEMOMARI." },
+    ],
+  }),
+  component: AuthPage,
+});
+
+function AuthPage() {
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<"in" | "up" | "reset">("in");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState<string | null>(null);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      if (mode === "in") {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        navigate({ to: "/hoje", replace: true });
+      } else if (mode === "up") {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: window.location.origin + "/hoje", data: { display_name: name } },
+        });
+        if (error) throw error;
+        if (data.session) navigate({ to: "/hoje", replace: true });
+        else setSent("Enviamos um link de confirmação para o seu email. Abra-o para entrar.");
+      } else {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + "/reset-password",
+        });
+        if (error) throw error;
+        setSent("Se o email existir, você receberá um link para criar uma nova senha.");
+      }
+    } catch (err) {
+      const msg = (err as Error).message;
+      toast.error(msg === "Invalid login credentials" ? "Email ou senha incorretos" : msg);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
+      <img src="/icon-192.png" alt="" width={64} height={64} className="rounded-2xl" />
+      <h1 className="mt-6 text-3xl">
+        {mode === "in" ? "Que bom te ver" : mode === "up" ? "Criar conta" : "Recuperar senha"}
+      </h1>
+      {sent ? (
+        <div className="card-soft mt-6 p-5 text-sm">{sent}</div>
+      ) : (
+        <form onSubmit={submit} className="mt-6 space-y-3">
+          {mode === "up" && (
+            <Input placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} required className="h-12 rounded-xl" />
+          )}
+          <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" className="h-12 rounded-xl" />
+          {mode !== "reset" && (
+            <Input
+              type="password"
+              placeholder="Senha (mín. 8 caracteres)"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={8}
+              autoComplete={mode === "in" ? "current-password" : "new-password"}
+              className="h-12 rounded-xl"
+            />
+          )}
+          <Button type="submit" disabled={loading} className="h-12 w-full rounded-full text-base">
+            {mode === "in" ? "Entrar" : mode === "up" ? "Criar conta" : "Enviar link"}
+          </Button>
+        </form>
+      )}
+      <div className="mt-6 flex flex-col gap-2 text-center text-sm text-muted-foreground">
+        {mode !== "up" && <button onClick={() => { setMode("up"); setSent(null); }}>Ainda não tem conta? <span className="text-primary">Criar</span></button>}
+        {mode !== "in" && <button onClick={() => { setMode("in"); setSent(null); }}>Já tenho conta</button>}
+        {mode === "in" && <button onClick={() => setMode("reset")}>Esqueci a senha</button>}
+      </div>
+    </div>
+  );
+}
