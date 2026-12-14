@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -23,6 +23,7 @@ export type Database = {
           id: string
           inviter_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted_by?: string | null
           code?: string
@@ -49,6 +50,7 @@ export type Database = {
           name: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -72,6 +74,7 @@ export type Database = {
           user_a: string
           user_b: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -92,6 +95,7 @@ export type Database = {
           display_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -109,21 +113,22 @@ export type Database = {
           created_at: string
           endpoint: string
           id: string
-          subscription: Json
+          subscription: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           endpoint: string
           id?: string
-          subscription: Json
+          subscription: NonNullable<Json>
           user_id?: string
         }
         Update: {
           created_at?: string
           endpoint?: string
           id?: string
-          subscription?: Json
+          subscription?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
@@ -137,6 +142,7 @@ export type Database = {
           task_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -177,6 +183,7 @@ export type Database = {
           title: string
           weekdays: number[]
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
