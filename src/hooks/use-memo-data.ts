@@ -40,7 +40,7 @@ export function useMemoData() {
 
   useEffect(() => {
     const ch = supabase
-      .channel("memo-sync")
+      .channel(`memo-sync-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "tasks" }, () =>
         qc.invalidateQueries({ queryKey: dataKey }),
       )

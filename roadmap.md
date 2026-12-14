@@ -1,0 +1,5 @@
+- [x] Corrigir erros de build
+- [x] Nome MemoMari
+- [x] Comentários por tarefa (RLS, tempo real)
+- [x] Corrigir erro na tela Hoje após cadastro
+- [ ] Teste ponta a ponta com duas contas (deixado de lado a pedido)
