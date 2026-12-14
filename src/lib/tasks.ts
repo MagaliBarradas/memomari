@@ -14,7 +14,7 @@ export function toISO(d: Date) {
 }
 export function fromISO(s: string) {
   const [y, m, d] = s.split("-").map(Number);
-  return new Date(y, m - 1, d);
+  return new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1);
 }
 export function addDays(d: Date, n: number) {
   const r = new Date(d);

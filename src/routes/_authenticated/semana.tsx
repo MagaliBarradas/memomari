@@ -11,9 +11,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/semana")({
   head: () => ({
     meta: [
-      { title: "Semana · MEMOMARI" },
+      { title: "Semana · MemoMari" },
       { name: "description", content: "Os próximos 7 dias." },
-      { property: "og:title", content: "Semana · MEMOMARI" },
+      { property: "og:title", content: "Semana · MemoMari" },
       { property: "og:description", content: "Os próximos 7 dias." },
     ],
   }),

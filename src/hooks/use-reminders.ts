@@ -29,7 +29,7 @@ export function useReminders() {
           toast(`⏰ ${it.task.title}`, { description: `Agora · ${t}`, duration: 15000 });
           if ("Notification" in window && Notification.permission === "granted") {
             try {
-              new Notification("MEMOMARI", { body: `${t} · ${it.task.title}`, icon: "/icon-192.png" });
+              new Notification("MemoMari", { body: `${t} · ${it.task.title}`, icon: "/icon-192.png" });
             } catch {
               /* some mobile browsers only allow notifications via service worker */
             }
@@ -45,5 +45,6 @@ export function useReminders() {
 
 function hhmmMinus(d: Date, min: number) {
   const x = new Date(d.getTime() - min * 60000);
+  if (x.getDate() !== d.getDate()) return "00:00";
   return `${String(x.getHours()).padStart(2, "0")}:${String(x.getMinutes()).padStart(2, "0")}`;
 }

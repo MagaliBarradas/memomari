@@ -12,9 +12,9 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/_authenticated/config")({
   head: () => ({
     meta: [
-      { title: "Ajustes · MEMOMARI" },
+      { title: "Ajustes · MemoMari" },
       { name: "description", content: "Perfil, listas e lembretes." },
-      { property: "og:title", content: "Ajustes · MEMOMARI" },
+      { property: "og:title", content: "Ajustes · MemoMari" },
       { property: "og:description", content: "Perfil, listas e lembretes." },
     ],
   }),
@@ -43,28 +43,28 @@ function Config() {
 
   async function saveName() {
     const { error } = await supabase.from("profiles").update({ display_name: name.trim() }).eq("id", data!.me.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Nome salvo");
     refresh();
   }
   async function addList() {
     if (!newList.trim()) return;
     const { error } = await supabase.from("lists").insert({ name: newList.trim(), is_shared: false });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setNewList("");
     refresh();
   }
   async function delList(id: string) {
-    if (mine.length <= 1) return toast("Mantenha pelo menos uma lista");
+    if (mine.length <= 1) { toast("Mantenha pelo menos uma lista"); return; }
     if (!confirm("Excluir a lista e todas as tarefas dela?")) return;
     const { error } = await supabase.from("lists").delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     refresh();
   }
   async function unlink() {
     if (!data?.partnership || !confirm("Desconectar da sua parceira? As listas compartilhadas deixam de ser visíveis para ela.")) return;
     const { error } = await supabase.from("partnerships").delete().eq("id", data.partnership.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     refresh();
   }
   async function signOut() {
@@ -106,7 +106,7 @@ function Config() {
           <div className="flex items-center justify-between">
             <div>
               <p className="font-semibold">Lembretes no app</p>
-              <p className="text-xs text-muted-foreground">Avisa no horário da tarefa enquanto o MEMOMARI está aberto.</p>
+              <p className="text-xs text-muted-foreground">Avisa no horário da tarefa enquanto o MemoMari está aberto.</p>
             </div>
             <Switch
               checked={reminders}

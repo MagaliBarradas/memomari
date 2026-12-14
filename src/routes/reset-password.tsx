@@ -8,9 +8,9 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Nova senha · MEMOMARI" },
+      { title: "Nova senha · MemoMari" },
       { name: "description", content: "Defina uma nova senha." },
-      { property: "og:title", content: "Nova senha · MEMOMARI" },
+      { property: "og:title", content: "Nova senha · MemoMari" },
       { property: "og:description", content: "Defina uma nova senha." },
     ],
   }),
@@ -23,7 +23,7 @@ function Reset() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const { error } = await supabase.auth.updateUser({ password });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Senha atualizada");
     navigate({ to: "/hoje", replace: true });
   }

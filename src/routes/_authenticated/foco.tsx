@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/_authenticated/foco")({
   head: () => ({
     meta: [
-      { title: "Modo foco · MEMOMARI" },
+      { title: "Modo foco · MemoMari" },
       { name: "description", content: "Uma tarefa de cada vez." },
-      { property: "og:title", content: "Modo foco · MEMOMARI" },
+      { property: "og:title", content: "Modo foco · MemoMari" },
       { property: "og:description", content: "Uma tarefa de cada vez." },
     ],
   }),

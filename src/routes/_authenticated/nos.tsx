@@ -15,9 +15,9 @@ import { useQueryClient } from "@tanstack/react-query";
 export const Route = createFileRoute("/_authenticated/nos")({
   head: () => ({
     meta: [
-      { title: "Nós duas · MEMOMARI" },
+      { title: "Nós duas · MemoMari" },
       { name: "description", content: "Listas compartilhadas do casal." },
-      { property: "og:title", content: "Nós duas · MEMOMARI" },
+      { property: "og:title", content: "Nós duas · MemoMari" },
       { property: "og:description", content: "Listas compartilhadas do casal." },
     ],
   }),
@@ -37,19 +37,19 @@ function Nos() {
 
   async function createInvite() {
     const { data: inv, error } = await supabase.from("invites").insert({}).select("code").single();
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setCode(inv.code);
   }
   async function accept() {
     const { error } = await supabase.rpc("accept_invite", { _code: joinCode });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Vocês estão conectadas 💜");
     refresh();
   }
   async function addList() {
     if (!newList.trim()) return;
     const { error } = await supabase.from("lists").insert({ name: newList.trim(), is_shared: true });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setNewList("");
     refresh();
   }

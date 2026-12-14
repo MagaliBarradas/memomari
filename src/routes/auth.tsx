@@ -8,10 +8,10 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Entrar · MEMOMARI" },
-      { name: "description", content: "Entre ou crie sua conta no MEMOMARI." },
-      { property: "og:title", content: "Entrar · MEMOMARI" },
-      { property: "og:description", content: "Entre ou crie sua conta no MEMOMARI." },
+      { title: "Entrar · MemoMari" },
+      { name: "description", content: "Entre ou crie sua conta no MemoMari." },
+      { property: "og:title", content: "Entrar · MemoMari" },
+      { property: "og:description", content: "Entre ou crie sua conta no MemoMari." },
     ],
   }),
   component: AuthPage,

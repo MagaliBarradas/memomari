@@ -11,9 +11,9 @@ import { itemsForDay, todayISO, type Task } from "@/lib/tasks";
 export const Route = createFileRoute("/_authenticated/hoje")({
   head: () => ({
     meta: [
-      { title: "Hoje · MEMOMARI" },
+      { title: "Hoje · MemoMari" },
       { name: "description", content: "Suas tarefas de hoje." },
-      { property: "og:title", content: "Hoje · MEMOMARI" },
+      { property: "og:title", content: "Hoje · MemoMari" },
       { property: "og:description", content: "Suas tarefas de hoje." },
     ],
   }),

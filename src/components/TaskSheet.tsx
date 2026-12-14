@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { WEEKDAYS, todayISO, type List, type Task } from "@/lib/tasks";
 import { useTaskActions } from "@/hooks/use-memo-data";
+import { TaskComments } from "@/components/TaskComments";
 
 export function TaskSheet({
   open,
@@ -20,8 +21,8 @@ export function TaskSheet({
   onOpenChange: (o: boolean) => void;
   task?: Task | null;
   lists: List[];
-  defaultDate?: string;
-  defaultListId?: string;
+  defaultDate?: string | undefined;
+  defaultListId?: string | undefined;
 }) {
   const { save, remove } = useTaskActions();
   const [title, setTitle] = useState("");
@@ -152,6 +153,7 @@ export function TaskSheet({
             </Button>
           </div>
         </form>
+        {task && <TaskComments taskId={task.id} />}
       </SheetContent>
     </Sheet>
   );

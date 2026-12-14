@@ -9,7 +9,7 @@ export function TaskCard({
   onEdit,
 }: {
   item: DayItem;
-  list?: List;
+  list?: List | undefined;
   onEdit: () => void;
 }) {
   const { toggle, postpone } = useTaskActions();

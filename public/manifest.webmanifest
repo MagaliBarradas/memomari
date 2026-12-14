@@ -1,6 +1,6 @@
 {
-  "name": "MEMOMARI",
-  "short_name": "MEMOMARI",
+  "name": "MemoMari",
+  "short_name": "MemoMari",
   "description": "Tarefas e lembretes para nós duas.",
   "lang": "pt-BR",
   "start_url": "/hoje",
