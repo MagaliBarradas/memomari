@@ -18,7 +18,7 @@ Estados permitidos: **Não iniciado**, **Em desenvolvimento**, **Implementado**,
 | 2    | Respostas e realtime emocional        | Não iniciado           | Depende de migration e RLS específicas                                                                    |
 | 3    | Carteira de Conchinhas                | Não iniciado           | Exige função transacional e idempotência no servidor                                                      |
 | 3    | Presente diário e Lojinha             | Não iniciado           | Europe/Lisbon e prevenção de duplicação                                                                   |
-| 4    | Lembretes avançados e hidratação      | Não iniciado           | Scheduler servidor necessário                                                                             |
+| 4    | Lembretes avançados e hidratação      | Em desenvolvimento     | Hidratação local de 2 em 2 horas implementada; segundo plano ainda requer scheduler e Web Push            |
 | 4    | Web Push real                         | Bloqueado              | Requer VAPID, backend e testes físicos iOS/Android                                                        |
 | 5    | Listas de compras e modo supermercado | Não iniciado           | Realtime e orçamento em euros                                                                             |
 | 6    | Despejo mental, foco e dia difícil    | Não iniciado           | Conteúdo privado por padrão                                                                               |

@@ -32,6 +32,7 @@ Todas as alterações relevantes da versão 2.0 serão registradas aqui.
 - Configuração Vite/TanStack substituída por plugins oficiais e npm consolidado como gerenciador de pacotes.
 - Cinco mascotes oficiais integrados com transparência, texto alternativo e suporte ao caminho do GitHub Pages.
 - Mascotes adicionados às telas de boas-vindas, Hoje, Semana, Nós duas e Mimos.
+- Lembrete automático de hidratação a cada duas horas, das 08h às 22h, com controle por dispositivo e proteção contra avisos duplicados.
 
 ### Segurança
 

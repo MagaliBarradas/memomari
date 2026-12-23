@@ -3,11 +3,13 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { AppShell } from "@/components/AppShell";
+import { MimoMascot } from "@/components/mimo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { dataKey, useMemoData } from "@/hooks/use-memo-data";
 import { supabase } from "@/integrations/supabase/client";
+import { WATER_REMINDER_STORAGE_KEY } from "@/lib/water-reminders";
 
 export const Route = createFileRoute("/_authenticated/config")({
   head: () => ({
@@ -28,11 +30,13 @@ function Config() {
   const [name, setName] = useState("");
   const [newList, setNewList] = useState("");
   const [reminders, setReminders] = useState(true);
+  const [waterReminders, setWaterReminders] = useState(true);
   const [perm, setPerm] = useState<string>("default");
   const refresh = () => qc.invalidateQueries({ queryKey: dataKey });
 
   useEffect(() => {
     setReminders(localStorage.getItem("memomari-reminders") !== "off");
+    setWaterReminders(localStorage.getItem(WATER_REMINDER_STORAGE_KEY) !== "off");
     setPerm("Notification" in window ? Notification.permission : "unsupported");
   }, []);
   useEffect(() => {
@@ -164,6 +168,23 @@ function Config() {
               onCheckedChange={(v) => {
                 setReminders(v);
                 localStorage.setItem("memomari-reminders", v ? "on" : "off");
+              }}
+            />
+          </div>
+          <div className="flex items-center justify-between gap-4 border-t border-border pt-4">
+            <div className="flex min-w-0 items-center gap-3">
+              <MimoMascot expression="drinking-water" size="small" alt="Mimo bebendo água" />
+              <div>
+                <p className="font-semibold">Água a cada 2 horas</p>
+                <p className="text-xs text-muted-foreground">Das 08h às 22h, neste dispositivo.</p>
+              </div>
+            </div>
+            <Switch
+              aria-label="Lembrete de água a cada 2 horas"
+              checked={waterReminders}
+              onCheckedChange={(value) => {
+                setWaterReminders(value);
+                localStorage.setItem(WATER_REMINDER_STORAGE_KEY, value ? "on" : "off");
               }}
             />
           </div>
