@@ -30,7 +30,7 @@ function Index() {
     });
   }, [navigate]);
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center">
+    <div className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center px-6 text-center">
       <MimoMascot expression="waving" size="large" animated alt="Mimo dando boas-vindas" />
       <h1 className="mt-8 text-4xl">MemoMari</h1>
       <p className="mt-3 text-muted-foreground">
