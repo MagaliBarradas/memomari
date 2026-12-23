@@ -21,7 +21,8 @@ function Mimos() {
         </span>
         <h2 className="mt-5 text-xl font-semibold">A lojinha está sendo preparada</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Conchinhas, presentes e vales só aparecerão aqui quando as regras de saldo e privacidade estiverem protegidas no servidor.
+          Conchinhas, presentes e vales só aparecerão aqui quando as regras de saldo e privacidade
+          estiverem protegidas no servidor.
         </p>
       </div>
     </AppShell>

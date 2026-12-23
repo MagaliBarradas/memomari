@@ -38,10 +38,12 @@ Todas as alterações relevantes da versão 2.0 serão registradas aqui.
 - TypeScript aprovado.
 - 5 arquivos de teste e 14 testes aprovados.
 - Novas rotas, TypeScript e build de produção validados.
+- Lint aprovado sem erros após padronização definitiva de LF no Prettier; permanecem 7 avisos não bloqueantes de Fast Refresh.
+- Dependências de build atualizadas para Vite 8.4.5 e Rolldown 1.5.1; dependência direta Zod 3 removida por não ser utilizada.
+- Auditoria npm das dependências de produção aprovada com zero vulnerabilidades.
 
 ### Conhecido
 
-- Lint bloqueado por conflito CRLF/Prettier no Windows.
 - PWA ainda não possui Service Worker ou push em segundo plano.
 - npm reporta 6 vulnerabilidades; nenhuma atualização forçada aplicada.
 - Package manager ainda precisa ser consolidado entre Bun e npm.

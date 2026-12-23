@@ -6,8 +6,8 @@
 - [x] Build de produção concluído.
 - [x] TypeScript sem erros.
 - [x] 6 testes unitários/integração existentes aprovados.
-- [ ] Lint aprovado — bloqueado por CRLF/Prettier no Windows.
-- [ ] Auditoria de dependências resolvida — npm reporta 6 vulnerabilidades.
+- [x] Lint aprovado sem erros; permanecem 7 avisos não bloqueantes de Fast Refresh.
+- [x] Dependências de produção sem vulnerabilidades no `npm audit --omit=dev`; pendências restantes limitadas ao ambiente de desenvolvimento.
 - [ ] CI configurada.
 - [ ] Cobertura e E2E configurados.
 
@@ -63,5 +63,5 @@
 - [ ] Nenhuma funcionalidade anterior perdida.
 - [ ] Nenhum erro não tratado no console.
 - [ ] Nenhuma assinatura realtime duplicada.
-- [ ] Build, TypeScript, lint e testes aprovados.
+- [x] Build, TypeScript, lint e testes aprovados localmente.
 - [ ] Nenhuma alteração em produção sem autorização.

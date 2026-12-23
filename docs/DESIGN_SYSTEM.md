@@ -9,19 +9,19 @@
 
 ## Tokens semânticos propostos
 
-| Token | Valor inicial | Uso |
-|---|---:|---|
-| `--background` | `#FFF9F5` | Fundo principal |
-| `--surface` | `#FFFFFF` | Cards e folhas |
-| `--primary` | `#913DB5` | Ação principal e foco |
-| `--primary-soft` | `#F3E2F8` | Seleção e destaque suave |
-| `--primary-muted` | `#DDB8EB` | Bordas e ilustrações |
-| `--peach` | `#FFE2CC` | Presentes e acolhimento |
-| `--foreground` | `#40152F` | Texto principal |
-| `--muted-foreground` | `#805477` | Texto secundário |
-| `--border` | `#EBDAD5` | Divisores e contornos |
-| `--reward` | `#FFC547` | Conchinhas e celebração |
-| `--success` | `#78B79B` | Conclusão positiva |
+| Token                | Valor inicial | Uso                      |
+| -------------------- | ------------: | ------------------------ |
+| `--background`       |     `#FFF9F5` | Fundo principal          |
+| `--surface`          |     `#FFFFFF` | Cards e folhas           |
+| `--primary`          |     `#913DB5` | Ação principal e foco    |
+| `--primary-soft`     |     `#F3E2F8` | Seleção e destaque suave |
+| `--primary-muted`    |     `#DDB8EB` | Bordas e ilustrações     |
+| `--peach`            |     `#FFE2CC` | Presentes e acolhimento  |
+| `--foreground`       |     `#40152F` | Texto principal          |
+| `--muted-foreground` |     `#805477` | Texto secundário         |
+| `--border`           |     `#EBDAD5` | Divisores e contornos    |
+| `--reward`           |     `#FFC547` | Conchinhas e celebração  |
+| `--success`          |     `#78B79B` | Conclusão positiva       |
 
 Validar contraste WCAG AA antes de consolidar combinações de texto/fundo.
 

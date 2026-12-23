@@ -38,7 +38,10 @@ function AuthPage() {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: window.location.origin + "/hoje", data: { display_name: name } },
+          options: {
+            emailRedirectTo: window.location.origin + "/hoje",
+            data: { display_name: name },
+          },
         });
         if (error) throw error;
         if (data.session) navigate({ to: "/hoje", replace: true });
@@ -123,8 +126,26 @@ function AuthPage() {
         </form>
       )}
       <div className="mt-6 flex flex-col gap-2 text-center text-sm text-muted-foreground">
-        {mode !== "up" && <button onClick={() => { setMode("up"); setSent(null); }}>Ainda não tem conta? <span className="text-primary">Criar</span></button>}
-        {mode !== "in" && <button onClick={() => { setMode("in"); setSent(null); }}>Já tenho conta</button>}
+        {mode !== "up" && (
+          <button
+            onClick={() => {
+              setMode("up");
+              setSent(null);
+            }}
+          >
+            Ainda não tem conta? <span className="text-primary">Criar</span>
+          </button>
+        )}
+        {mode !== "in" && (
+          <button
+            onClick={() => {
+              setMode("in");
+              setSent(null);
+            }}
+          >
+            Já tenho conta
+          </button>
+        )}
         {mode === "in" && <button onClick={() => setMode("reset")}>Esqueci a senha</button>}
       </div>
     </div>

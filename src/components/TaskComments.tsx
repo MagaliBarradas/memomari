@@ -49,7 +49,9 @@ export function TaskComments({ taskId }: { taskId: string }) {
 
   const add = useMutation({
     mutationFn: async (text: string) => {
-      const { error } = await supabase.from("task_comments").insert({ task_id: taskId, body: text });
+      const { error } = await supabase
+        .from("task_comments")
+        .insert({ task_id: taskId, body: text });
       if (error) throw error;
     },
     onSuccess: () => {
@@ -76,7 +78,9 @@ export function TaskComments({ taskId }: { taskId: string }) {
   return (
     <div className="space-y-3 border-t border-border px-4 pb-6 pt-4">
       <p className="font-display text-base">Comentários</p>
-      {q.data?.length === 0 && <p className="text-sm text-muted-foreground">Nenhum comentário ainda.</p>}
+      {q.data?.length === 0 && (
+        <p className="text-sm text-muted-foreground">Nenhum comentário ainda.</p>
+      )}
       <ul className="space-y-2">
         {q.data?.map((c) => (
           <li key={c.id} className="rounded-2xl bg-secondary px-3 py-2" data-testid="comment">
@@ -85,7 +89,11 @@ export function TaskComments({ taskId }: { taskId: string }) {
               <span className="flex items-center gap-1">
                 {fmtCommentTime(c.created_at)}
                 {c.author_id === data?.me.id && (
-                  <button aria-label="Apagar comentário" onClick={() => del.mutate(c.id)} className="p-1">
+                  <button
+                    aria-label="Apagar comentário"
+                    onClick={() => del.mutate(c.id)}
+                    className="p-1"
+                  >
                     <Trash2 className="h-3 w-3" />
                   </button>
                 )}

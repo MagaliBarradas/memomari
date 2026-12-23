@@ -2,9 +2,17 @@ import { describe, expect, it } from "vitest";
 import { addDays, itemsForDay, occursOn, toISO, todayISO, type Task } from "@/lib/tasks";
 
 const base: Task = {
-  id: "t1", list_id: "l1", created_by: "u1", title: "x", notes: null,
-  due_date: "2026-12-14", due_time: null, recurrence: "none", weekdays: [],
-  completed_at: null, created_at: "2026-12-01T10:00:00Z",
+  id: "t1",
+  list_id: "l1",
+  created_by: "u1",
+  title: "x",
+  notes: null,
+  due_date: "2026-12-14",
+  due_time: null,
+  recurrence: "none",
+  weekdays: [],
+  completed_at: null,
+  created_at: "2026-12-01T10:00:00Z",
 };
 
 describe("datas das tarefas", () => {

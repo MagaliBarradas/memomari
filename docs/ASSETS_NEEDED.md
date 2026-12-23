@@ -13,15 +13,15 @@ Nenhuma ilustração individual oficial da Mimo está versionada atualmente. O �
 
 ## Estrutura e poses pendentes
 
-| Pasta | Poses |
-|---|---|
-| `emotions/` | feliz, apaixonada, triste, chorando, cansada, dormindo, sobrecarregada, irritada, confusa, carente, precisando de espaço, com saudade |
-| `actions/` | acenando, fazendo carinho, escutando, relaxando, com celular |
-| `rewards/` | comemorando, abraçando coração, segurando presente, com conchinhas, com moeda |
-| `reminders/` | calendário, prancheta, despertador, livros escolares, estetoscópio, encomenda, carrinho |
-| `shopping/` | cesta de supermercado |
-| `routines/` | bebendo água |
-| `seasonal/` | variações futuras aprovadas, mantendo a identidade oficial |
+| Pasta        | Poses                                                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `emotions/`  | feliz, apaixonada, triste, chorando, cansada, dormindo, sobrecarregada, irritada, confusa, carente, precisando de espaço, com saudade |
+| `actions/`   | acenando, fazendo carinho, escutando, relaxando, com celular                                                                          |
+| `rewards/`   | comemorando, abraçando coração, segurando presente, com conchinhas, com moeda                                                         |
+| `reminders/` | calendário, prancheta, despertador, livros escolares, estetoscópio, encomenda, carrinho                                               |
+| `shopping/`  | cesta de supermercado                                                                                                                 |
+| `routines/`  | bebendo água                                                                                                                          |
+| `seasonal/`  | variações futuras aprovadas, mantendo a identidade oficial                                                                            |
 
 ## Fluxo de integração
 

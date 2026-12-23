@@ -29,7 +29,10 @@ export function useReminders() {
           toast(`⏰ ${it.task.title}`, { description: `Agora · ${t}`, duration: 15000 });
           if ("Notification" in window && Notification.permission === "granted") {
             try {
-              new Notification("MemoMari", { body: `${t} · ${it.task.title}`, icon: "/icon-192.png" });
+              new Notification("MemoMari", {
+                body: `${t} · ${it.task.title}`,
+                icon: "/icon-192.png",
+              });
             } catch {
               /* some mobile browsers only allow notifications via service worker */
             }

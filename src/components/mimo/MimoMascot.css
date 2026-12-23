@@ -4,9 +4,18 @@
   flex: none;
 }
 
-.mimo-mascot--small { width: 4rem; height: 4rem; }
-.mimo-mascot--medium { width: 7.5rem; height: 7.5rem; }
-.mimo-mascot--large { width: 11rem; height: 11rem; }
+.mimo-mascot--small {
+  width: 4rem;
+  height: 4rem;
+}
+.mimo-mascot--medium {
+  width: 7.5rem;
+  height: 7.5rem;
+}
+.mimo-mascot--large {
+  width: 11rem;
+  height: 11rem;
+}
 
 .mimo-mascot__image {
   width: 100%;
@@ -34,10 +43,17 @@
 }
 
 @keyframes mimo-breathe {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-0.15rem) scale(1.015); }
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-0.15rem) scale(1.015);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mimo-mascot--animated { animation: none; }
+  .mimo-mascot--animated {
+    animation: none;
+  }
 }

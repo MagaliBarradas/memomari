@@ -42,29 +42,55 @@ function Config() {
   const mine = data?.lists.filter((l) => l.owner_id === data.me.id) ?? [];
 
   async function saveName() {
-    const { error } = await supabase.from("profiles").update({ display_name: name.trim() }).eq("id", data!.me.id);
-    if (error) { toast.error(error.message); return; }
+    const { error } = await supabase
+      .from("profiles")
+      .update({ display_name: name.trim() })
+      .eq("id", data!.me.id);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Nome salvo");
     refresh();
   }
   async function addList() {
     if (!newList.trim()) return;
-    const { error } = await supabase.from("lists").insert({ name: newList.trim(), is_shared: false });
-    if (error) { toast.error(error.message); return; }
+    const { error } = await supabase
+      .from("lists")
+      .insert({ name: newList.trim(), is_shared: false });
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setNewList("");
     refresh();
   }
   async function delList(id: string) {
-    if (mine.length <= 1) { toast("Mantenha pelo menos uma lista"); return; }
+    if (mine.length <= 1) {
+      toast("Mantenha pelo menos uma lista");
+      return;
+    }
     if (!confirm("Excluir a lista e todas as tarefas dela?")) return;
     const { error } = await supabase.from("lists").delete().eq("id", id);
-    if (error) { toast.error(error.message); return; }
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     refresh();
   }
   async function unlink() {
-    if (!data?.partnership || !confirm("Desconectar da sua parceira? As listas compartilhadas deixam de ser visíveis para ela.")) return;
+    if (
+      !data?.partnership ||
+      !confirm(
+        "Desconectar da sua parceira? As listas compartilhadas deixam de ser visíveis para ela.",
+      )
+    )
+      return;
     const { error } = await supabase.from("partnerships").delete().eq("id", data.partnership.id);
-    if (error) { toast.error(error.message); return; }
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     refresh();
   }
   async function signOut() {
@@ -80,8 +106,15 @@ function Config() {
         <section className="card-soft p-5">
           <p className="font-semibold">Seu nome</p>
           <div className="mt-3 flex gap-2">
-            <Input value={name} onChange={(e) => setName(e.target.value)} className="h-11 rounded-xl" maxLength={40} />
-            <Button onClick={saveName} className="h-11 rounded-full">Salvar</Button>
+            <Input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="h-11 rounded-xl"
+              maxLength={40}
+            />
+            <Button onClick={saveName} className="h-11 rounded-full">
+              Salvar
+            </Button>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">{data?.me.email}</p>
         </section>
@@ -90,15 +123,31 @@ function Config() {
           <p className="font-semibold">Minhas listas</p>
           <ul className="mt-3 space-y-2">
             {mine.map((l) => (
-              <li key={l.id} className="flex items-center justify-between rounded-xl bg-muted px-3 py-2">
-                <span>{l.is_shared ? "💜 " : ""}{l.name}</span>
-                <button onClick={() => delList(l.id)} className="text-sm text-destructive">Excluir</button>
+              <li
+                key={l.id}
+                className="flex items-center justify-between rounded-xl bg-muted px-3 py-2"
+              >
+                <span>
+                  {l.is_shared ? "💜 " : ""}
+                  {l.name}
+                </span>
+                <button onClick={() => delList(l.id)} className="text-sm text-destructive">
+                  Excluir
+                </button>
               </li>
             ))}
           </ul>
           <div className="mt-3 flex gap-2">
-            <Input value={newList} onChange={(e) => setNewList(e.target.value)} placeholder="Nova lista pessoal" className="h-11 rounded-xl" maxLength={60} />
-            <Button onClick={addList} className="h-11 rounded-full">Criar</Button>
+            <Input
+              value={newList}
+              onChange={(e) => setNewList(e.target.value)}
+              placeholder="Nova lista pessoal"
+              className="h-11 rounded-xl"
+              maxLength={60}
+            />
+            <Button onClick={addList} className="h-11 rounded-full">
+              Criar
+            </Button>
           </div>
         </section>
 
@@ -106,7 +155,9 @@ function Config() {
           <div className="flex items-center justify-between">
             <div>
               <p className="font-semibold">Lembretes no app</p>
-              <p className="text-xs text-muted-foreground">Avisa no horário da tarefa enquanto o MemoMari está aberto.</p>
+              <p className="text-xs text-muted-foreground">
+                Avisa no horário da tarefa enquanto o MemoMari está aberto.
+              </p>
             </div>
             <Switch
               checked={reminders}
@@ -126,20 +177,29 @@ function Config() {
             </Button>
           )}
           <p className="rounded-xl bg-lavender-soft p-3 text-xs text-muted-foreground">
-            Notificações com o app fechado (push) ainda não estão ativas. A estrutura está pronta e será ligada em uma próxima versão, depois de testada no iPhone e no Android.
+            Notificações com o app fechado (push) ainda não estão ativas. A estrutura está pronta e
+            será ligada em uma próxima versão, depois de testada no iPhone e no Android.
           </p>
         </section>
 
         <section className="card-soft p-5 text-sm text-muted-foreground">
           <p className="font-semibold text-foreground">Instalar no celular</p>
-          <p className="mt-2"><b>iPhone (Safari):</b> Compartilhar → Adicionar à Tela de Início.</p>
-          <p className="mt-1"><b>Android (Chrome):</b> menu ⋮ → Instalar app.</p>
+          <p className="mt-2">
+            <b>iPhone (Safari):</b> Compartilhar → Adicionar à Tela de Início.
+          </p>
+          <p className="mt-1">
+            <b>Android (Chrome):</b> menu ⋮ → Instalar app.
+          </p>
         </section>
 
         {data?.partner && (
-          <Button variant="ghost" className="w-full text-destructive" onClick={unlink}>Desconectar de {data.partner.display_name}</Button>
+          <Button variant="ghost" className="w-full text-destructive" onClick={unlink}>
+            Desconectar de {data.partner.display_name}
+          </Button>
         )}
-        <Button variant="outline" className="h-12 w-full rounded-full" onClick={signOut}>Sair</Button>
+        <Button variant="outline" className="h-12 w-full rounded-full" onClick={signOut}>
+          Sair
+        </Button>
       </div>
     </AppShell>
   );

@@ -37,14 +37,20 @@ function Foco() {
           <>
             <p className="text-sm uppercase tracking-widest text-primary">Agora</p>
             <h1 className="mt-4 text-4xl leading-tight">{item.task.title}</h1>
-            {fmtTime(item.task.due_time) && <p className="mt-3 text-muted-foreground">{fmtTime(item.task.due_time)}</p>}
-            {item.task.notes && <p className="mt-6 max-w-xs text-muted-foreground">{item.task.notes}</p>}
+            {fmtTime(item.task.due_time) && (
+              <p className="mt-3 text-muted-foreground">{fmtTime(item.task.due_time)}</p>
+            )}
+            {item.task.notes && (
+              <p className="mt-6 max-w-xs text-muted-foreground">{item.task.notes}</p>
+            )}
           </>
         ) : (
           <>
             <p className="text-6xl">🌷</p>
             <h1 className="mt-6 text-3xl">Tudo feito por hoje</h1>
-            <Link to="/hoje" className="mt-8 text-primary">Voltar</Link>
+            <Link to="/hoje" className="mt-8 text-primary">
+              Voltar
+            </Link>
           </>
         )}
       </div>
@@ -54,10 +60,19 @@ function Foco() {
             <Check className="mr-2 h-5 w-5" /> Feito
           </Button>
           <div className="grid grid-cols-2 gap-3">
-            <Button variant="secondary" className="h-12 rounded-full" onClick={() => setSkip((s) => s + 1)} disabled={pending.length < 2}>
+            <Button
+              variant="secondary"
+              className="h-12 rounded-full"
+              onClick={() => setSkip((s) => s + 1)}
+              disabled={pending.length < 2}
+            >
               <SkipForward className="mr-2 h-4 w-4" /> Depois
             </Button>
-            <Button variant="secondary" className="h-12 rounded-full" onClick={() => postpone.mutate(item)}>
+            <Button
+              variant="secondary"
+              className="h-12 rounded-full"
+              onClick={() => postpone.mutate(item)}
+            >
               <MoonStar className="mr-2 h-4 w-4" /> Amanhã
             </Button>
           </div>

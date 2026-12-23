@@ -23,7 +23,10 @@ function Reset() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const { error } = await supabase.auth.updateUser({ password });
-    if (error) { toast.error(error.message); return; }
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Senha atualizada");
     navigate({ to: "/hoje", replace: true });
   }
@@ -47,7 +50,9 @@ function Reset() {
             className="h-12 rounded-xl"
           />
         </div>
-        <Button type="submit" className="h-12 w-full rounded-full">Salvar</Button>
+        <Button type="submit" className="h-12 w-full rounded-full">
+          Salvar
+        </Button>
       </form>
     </div>
   );

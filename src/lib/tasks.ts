@@ -76,6 +76,9 @@ export function recurrenceLabel(t: Task) {
   if (t.recurrence === "weekly")
     return t.weekdays.length === 7
       ? "Todo dia"
-      : [...t.weekdays].sort().map((d) => WEEKDAYS[d]).join(", ");
+      : [...t.weekdays]
+          .sort()
+          .map((d) => WEEKDAYS[d])
+          .join(", ");
   return null;
 }

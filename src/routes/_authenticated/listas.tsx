@@ -39,7 +39,9 @@ function Listas() {
                   <ListChecks className="h-6 w-6 text-primary" aria-hidden="true" />
                 </div>
                 <div className="mt-4 flex gap-4 text-sm text-muted-foreground">
-                  <span>{tasks.length} {tasks.length === 1 ? "tarefa" : "tarefas"}</span>
+                  <span>
+                    {tasks.length} {tasks.length === 1 ? "tarefa" : "tarefas"}
+                  </span>
                   <span className="flex items-center gap-1">
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> {completed} concluídas
                   </span>
@@ -57,7 +59,9 @@ function Listas() {
       ) : (
         <div className="card-soft p-8 text-center">
           <p className="font-semibold">Nenhuma lista encontrada</p>
-          <p className="mt-1 text-sm text-muted-foreground">Você pode criar uma lista nos ajustes.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Você pode criar uma lista nos ajustes.
+          </p>
           <Link to="/config" className="mt-5 inline-flex min-h-11 items-center text-primary">
             Abrir ajustes
           </Link>

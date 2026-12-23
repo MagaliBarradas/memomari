@@ -63,9 +63,14 @@ export function TaskSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="max-h-[92vh] overflow-y-auto rounded-t-3xl safe-bottom">
+      <SheetContent
+        side="bottom"
+        className="max-h-[92vh] overflow-y-auto rounded-t-3xl safe-bottom"
+      >
         <SheetHeader>
-          <SheetTitle className="font-display text-xl">{task ? "Editar tarefa" : "Nova tarefa"}</SheetTitle>
+          <SheetTitle className="font-display text-xl">
+            {task ? "Editar tarefa" : "Nova tarefa"}
+          </SheetTitle>
         </SheetHeader>
         <form onSubmit={submit} className="mt-4 space-y-4 px-4 pb-4">
           <Input
@@ -79,11 +84,21 @@ export function TaskSheet({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>{rec === "none" ? "Dia" : "Começa em"}</Label>
-              <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="rounded-xl" />
+              <Input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="rounded-xl"
+              />
             </div>
             <div className="space-y-1">
               <Label>Horário</Label>
-              <Input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="rounded-xl" />
+              <Input
+                type="time"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                className="rounded-xl"
+              />
             </div>
           </div>
           <div className="space-y-2">
@@ -108,7 +123,9 @@ export function TaskSheet({
                     key={d}
                     small
                     active={days.includes(i)}
-                    onClick={() => setDays((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]))}
+                    onClick={() =>
+                      setDays((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]))
+                    }
                   >
                     {d}
                   </Chip>
@@ -148,7 +165,11 @@ export function TaskSheet({
                 Excluir
               </Button>
             )}
-            <Button type="submit" className="h-12 flex-1 rounded-full text-base" disabled={save.isPending}>
+            <Button
+              type="submit"
+              className="h-12 flex-1 rounded-full text-base"
+              disabled={save.isPending}
+            >
               Salvar
             </Button>
           </div>
@@ -177,7 +198,9 @@ export function Chip({
       className={cn(
         "rounded-full border transition-colors",
         small ? "px-3 py-1 text-sm" : "px-4 py-1.5 text-sm",
-        active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground",
+        active
+          ? "border-primary bg-primary text-primary-foreground"
+          : "border-border bg-card text-foreground",
       )}
     >
       {children}

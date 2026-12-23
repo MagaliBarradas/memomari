@@ -32,7 +32,9 @@ function Semana() {
       <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {days.map((d) => {
           const iso = toISO(d);
-          const count = data ? itemsForDay(data.tasks, data.occ, iso).filter((i) => !i.done).length : 0;
+          const count = data
+            ? itemsForDay(data.tasks, data.occ, iso).filter((i) => !i.done).length
+            : 0;
           const active = iso === sel;
           return (
             <button
@@ -45,7 +47,12 @@ function Semana() {
             >
               <span className="text-xs opacity-80">{WEEKDAYS[d.getDay()]}</span>
               <span className="text-lg font-semibold">{d.getDate()}</span>
-              <span className={cn("mt-0.5 h-1.5 w-1.5 rounded-full", count ? (active ? "bg-primary-foreground" : "bg-primary") : "bg-transparent")} />
+              <span
+                className={cn(
+                  "mt-0.5 h-1.5 w-1.5 rounded-full",
+                  count ? (active ? "bg-primary-foreground" : "bg-primary") : "bg-transparent",
+                )}
+              />
             </button>
           );
         })}
@@ -67,7 +74,13 @@ function Semana() {
           ))}
         </div>
       )}
-      <TaskSheet open={open} onOpenChange={setOpen} task={editing} lists={data?.lists ?? []} defaultDate={sel} />
+      <TaskSheet
+        open={open}
+        onOpenChange={setOpen}
+        task={editing}
+        lists={data?.lists ?? []}
+        defaultDate={sel}
+      />
     </AppShell>
   );
 }

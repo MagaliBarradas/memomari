@@ -4,7 +4,7 @@ Estados permitidos: **Não iniciado**, **Em desenvolvimento**, **Implementado**,
 
 | Fase | Entrega                               | Estado               | Observação                                                                                                |
 | ---- | ------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------- |
-| 0    | Auditoria, branch e documentação      | Testado              | Build, TypeScript e testes aprovados; lint bloqueado por CRLF                                             |
+| 0    | Auditoria, branch e documentação      | Testado              | Build, TypeScript, lint e testes aprovados                                                                |
 | 0    | Diagnóstico de segurança/RLS          | Implementado         | Análise local concluída; correções ainda não aplicadas                                                    |
 | 0    | Padronização de package manager       | Aguardando validação | Bun no repositório; npm no README e ambiente local                                                        |
 | 1    | Tokens, tipografia e componentes-base | Implementado         | Paleta semântica, Nunito, foco e movimento reduzido                                                       |
