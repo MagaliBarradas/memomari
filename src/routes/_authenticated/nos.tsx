@@ -3,6 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Copy, Heart, Plus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { MimoMascot } from "@/components/mimo";
 import { TaskCard } from "@/components/TaskCard";
 import { TaskSheet } from "@/components/TaskSheet";
 import { Button } from "@/components/ui/button";
@@ -76,6 +77,9 @@ function Nos() {
     return (
       <AppShell title="Nós duas" subtitle="Conecte-se à sua namorada">
         <div className="space-y-4">
+          <div className="text-center">
+            <MimoMascot expression="heart-hug" size="medium" alt="Mimo abraçando um coração" />
+          </div>
           <div className="card-soft p-5">
             <p className="font-semibold">Convidar</p>
             <p className="mt-1 text-sm text-muted-foreground">

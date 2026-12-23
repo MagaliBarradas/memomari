@@ -12,19 +12,21 @@ describe("MimoMascot", () => {
   });
 
   it("announces a pending official asset without inventing an illustration", () => {
-    render(<MimoMascot expression="happy" alt="Mimo feliz" state="welcome" context="today" />);
+    render(<MimoMascot expression="sad" alt="Mimo triste" state="welcome" context="today" />);
 
-    expect(screen.getByRole("img", { name: /Mimo feliz.*pendente/i })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Mimo triste.*pendente/i })).toBeInTheDocument();
     expect(screen.getByText("Mimo").closest("figure")).toHaveAttribute("data-state", "welcome");
     expect(screen.getByText("Mimo").closest("figure")).toHaveAttribute("data-context", "today");
   });
 
   it("only enables movement when explicitly requested", () => {
     const { rerender } = render(<MimoMascot expression="waving" />);
-    const figure = screen.getByText("Mimo").closest("figure");
+    const figure = screen.getByRole("img", { name: "Mimo acenando" }).closest("figure");
     expect(figure).not.toHaveClass("mimo-mascot--animated");
 
     rerender(<MimoMascot expression="waving" animated />);
-    expect(screen.getByText("Mimo").closest("figure")).toHaveClass("mimo-mascot--animated");
+    expect(screen.getByRole("img", { name: "Mimo acenando" }).closest("figure")).toHaveClass(
+      "mimo-mascot--animated",
+    );
   });
 });

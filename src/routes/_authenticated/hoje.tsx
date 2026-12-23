@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, Plus, Target } from "lucide-react";
+import { AlertCircle, Plus, Target } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { MimoMascot } from "@/components/mimo";
 import { TaskCard } from "@/components/TaskCard";
 import { TaskSheet } from "@/components/TaskSheet";
 import { Button } from "@/components/ui/button";
@@ -88,7 +89,7 @@ function Hoje() {
           )}
           {items.length === 0 ? (
             <section className="card-soft p-8 text-center">
-              <CheckCircle2 className="mx-auto h-10 w-10 text-primary" aria-hidden="true" />
+              <MimoMascot expression="happy" size="medium" animated alt="Mimo feliz" />
               <h2 className="mt-3 text-lg font-bold">Seu dia está livre</h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 Você pode descansar ou planejar algo com calma.

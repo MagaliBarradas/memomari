@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppShell } from "@/components/AppShell";
+import { MimoMascot } from "@/components/mimo";
 import { TaskCard } from "@/components/TaskCard";
 import { TaskSheet } from "@/components/TaskSheet";
 import { useMemoData } from "@/hooks/use-memo-data";
@@ -58,7 +59,10 @@ function Semana() {
         })}
       </div>
       {items.length === 0 ? (
-        <div className="card-soft p-8 text-center text-muted-foreground">Dia livre.</div>
+        <div className="card-soft p-8 text-center text-muted-foreground">
+          <MimoMascot expression="calendar" size="medium" alt="Mimo com o calendário" />
+          <p className="mt-3">Dia livre.</p>
+        </div>
       ) : (
         <div className="space-y-2.5">
           {items.map((it) => (

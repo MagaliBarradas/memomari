@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { appPath } from "@/lib/base-path";
 import { getMimoAsset, type MimoExpression } from "./mimo-registry";
 import "./MimoMascot.css";
 
@@ -39,7 +40,7 @@ export function MimoMascot({
       data-context={context}
     >
       {asset.src ? (
-        <img className="mimo-mascot__image" src={asset.src} alt={accessibleName} />
+        <img className="mimo-mascot__image" src={appPath(asset.src)} alt={accessibleName} />
       ) : (
         <div
           className="mimo-mascot__pending"

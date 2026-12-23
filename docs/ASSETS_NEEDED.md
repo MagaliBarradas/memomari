@@ -1,6 +1,6 @@
 # Assets oficiais necessários — Mimo
 
-Nenhuma ilustração individual oficial da Mimo está versionada atualmente. O ícone existente do aplicativo é um coração e não substitui a personagem. Por isso, o registro tipado foi criado sem apontar para imagens inventadas.
+Cinco ilustrações oficiais individuais estão versionadas: acenando, calendário, feliz/comemorando, bebendo água e abraçando um coração. As demais poses continuam pendentes e usam o fallback acessível do componente.
 
 ## Requisitos para aprovação
 
@@ -13,15 +13,15 @@ Nenhuma ilustração individual oficial da Mimo está versionada atualmente. O �
 
 ## Estrutura e poses pendentes
 
-| Pasta        | Poses                                                                                                                                 |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `emotions/`  | feliz, apaixonada, triste, chorando, cansada, dormindo, sobrecarregada, irritada, confusa, carente, precisando de espaço, com saudade |
-| `actions/`   | acenando, fazendo carinho, escutando, relaxando, com celular                                                                          |
-| `rewards/`   | comemorando, abraçando coração, segurando presente, com conchinhas, com moeda                                                         |
-| `reminders/` | calendário, prancheta, despertador, livros escolares, estetoscópio, encomenda, carrinho                                               |
-| `shopping/`  | cesta de supermercado                                                                                                                 |
-| `routines/`  | bebendo água                                                                                                                          |
-| `seasonal/`  | variações futuras aprovadas, mantendo a identidade oficial                                                                            |
+| Pasta        | Poses                                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `emotions/`  | apaixonada, triste, chorando, cansada, dormindo, sobrecarregada, irritada, confusa, carente, precisando de espaço, com saudade |
+| `actions/`   | fazendo carinho, escutando, relaxando, com celular                                                                             |
+| `rewards/`   | segurando presente, com conchinhas, com moeda                                                                                  |
+| `reminders/` | prancheta, despertador, livros escolares, estetoscópio, encomenda, carrinho                                                    |
+| `shopping/`  | cesta de supermercado                                                                                                          |
+| `routines/`  | novas rotinas futuras aprovadas                                                                                                |
+| `seasonal/`  | variações futuras aprovadas, mantendo a identidade oficial                                                                     |
 
 ## Fluxo de integração
 

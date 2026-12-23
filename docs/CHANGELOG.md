@@ -30,6 +30,8 @@ Todas as alterações relevantes da versão 2.0 serão registradas aqui.
 - Fallback `404.html` preparado para abrir rotas internas diretamente no GitHub Pages.
 - Integrações, telemetria, arquivos de configuração e dependências específicas da plataforma anterior removidos.
 - Configuração Vite/TanStack substituída por plugins oficiais e npm consolidado como gerenciador de pacotes.
+- Cinco mascotes oficiais integrados com transparência, texto alternativo e suporte ao caminho do GitHub Pages.
+- Mascotes adicionados às telas de boas-vindas, Hoje, Semana, Nós duas e Mimos.
 
 ### Segurança
 

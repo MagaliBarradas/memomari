@@ -10,7 +10,7 @@ Estados permitidos: **Não iniciado**, **Em desenvolvimento**, **Implementado**,
 | 0    | Frontend no GitHub Pages              | Pronto para publicação | Workflow e build estático preparados; faltam ativar Pages, secrets e URLs de autenticação no painel       |
 | 1    | Tokens, tipografia e componentes-base | Implementado           | Paleta semântica, Nunito, foco e movimento reduzido                                                       |
 | 1    | Fundação de acessibilidade            | Testado                | Labels, skip link, foco visível e movimento reduzido                                                      |
-| 1    | Registro e componente `MimoMascot`    | Bloqueado              | Faltam assets oficiais individuais aprovados                                                              |
+| 1    | Registro e componente `MimoMascot`    | Em desenvolvimento     | Cinco poses oficiais integradas; demais assets continuam pendentes                                        |
 | 1    | Navegação inferior com ação central   | Testado                | Cinco itens, criação de tarefa e acesso aos ajustes preservado                                            |
 | 1    | Nova tela Hoje                        | Em desenvolvimento     | Dados reais, estados de loading/erro/vazio e grupos de tarefas implementados; aguardando QA visual mobile |
 | 2    | Check-in emocional e necessidades     | Não iniciado           | Privado por padrão e compartilhamento explícito                                                           |

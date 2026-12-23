@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { appPath } from "@/lib/base-path";
+import { MimoMascot } from "@/components/mimo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,13 +31,7 @@ function Index() {
   }, [navigate]);
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center">
-      <img
-        src={appPath("/icon-192.png")}
-        alt=""
-        width={96}
-        height={96}
-        className="rounded-3xl shadow-float"
-      />
+      <MimoMascot expression="waving" size="large" animated alt="Mimo dando boas-vindas" />
       <h1 className="mt-8 text-4xl">MemoMari</h1>
       <p className="mt-3 text-muted-foreground">
         Um lugar calmo para o dia de vocês duas. Uma coisa de cada vez.

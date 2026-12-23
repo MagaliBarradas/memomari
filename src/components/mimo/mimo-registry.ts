@@ -75,8 +75,20 @@ const labels: Record<MimoExpression, string> = {
   relaxing: "relaxando",
 };
 
+const assetPaths: Partial<Record<MimoExpression, string>> = {
+  waving: "/mimo/actions/waving.webp",
+  calendar: "/mimo/reminders/calendar.webp",
+  happy: "/mimo/emotions/happy.webp",
+  celebrating: "/mimo/emotions/happy.webp",
+  "drinking-water": "/mimo/routines/drinking-water.webp",
+  "heart-hug": "/mimo/rewards/heart-hug.webp",
+};
+
 export const mimoRegistry = Object.fromEntries(
-  mimoExpressions.map((expression) => [expression, { expression, label: labels[expression] }]),
+  mimoExpressions.map((expression) => [
+    expression,
+    { expression, label: labels[expression], src: assetPaths[expression] },
+  ]),
 ) as Record<MimoExpression, MimoAsset>;
 
 export function getMimoAsset(expression: MimoExpression): MimoAsset {
