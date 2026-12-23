@@ -22,7 +22,7 @@ export const Route = createFileRoute("/_authenticated/hoje")({
 });
 
 function Hoje() {
-  const { data, isLoading, isError, refetch } = useMemoData();
+  const { data, error, isLoading, isError, refetch } = useMemoData();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Task | null>(null);
   const today = todayISO();
@@ -50,7 +50,7 @@ function Hoje() {
           <AlertCircle className="mx-auto h-8 w-8 text-destructive" aria-hidden="true" />
           <h2 className="mt-3 text-lg font-bold">Não foi possível carregar seu dia</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Confira sua conexão e tente novamente.
+            {error instanceof Error ? error.message : "Confira sua conexão e tente novamente."}
           </p>
           <Button
             type="button"

@@ -20,16 +20,29 @@ async function fetchAll() {
     supabase.from("profiles").select("*"),
     supabase.from("partnerships").select("*").maybeSingle(),
   ]);
-  for (const r of [lists, tasks, occ, profiles, partnership]) if (r.error) throw r.error;
-  const p = partnership.data;
+  const essential = [
+    ["listas", lists],
+    ["tarefas", tasks],
+    ["ocorrências", occ],
+  ] as const;
+  for (const [label, result] of essential) {
+    if (result.error) throw new Error(`Falha ao carregar ${label}: ${result.error.message}`);
+  }
+
+  // Profile and partnership enrich the experience, but must never prevent a
+  // signed-in user from reaching their tasks when either policy is unavailable.
+  if (profiles.error) console.warn("[MemoMari] Perfil indisponível", profiles.error.code);
+  if (partnership.error) console.warn("[MemoMari] Parceria indisponível", partnership.error.code);
+  const availableProfiles = profiles.error ? [] : (profiles.data ?? []);
+  const p = partnership.error ? null : partnership.data;
   const partnerId = p ? (p.user_a === me.id ? p.user_b : p.user_a) : null;
   return {
     me,
     lists: lists.data ?? [],
     tasks: tasks.data ?? [],
     occ: occ.data ?? [],
-    myProfile: profiles.data?.find((x) => x.id === me.id) ?? null,
-    partner: profiles.data?.find((x) => x.id === partnerId) ?? null,
+    myProfile: availableProfiles.find((x) => x.id === me.id) ?? null,
+    partner: availableProfiles.find((x) => x.id === partnerId) ?? null,
     partnership: p,
   };
 }

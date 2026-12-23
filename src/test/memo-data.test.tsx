@@ -72,4 +72,15 @@ describe("tela Hoje para conta nova", () => {
     expect(screen.getByText("lembretes: Nada por hoje")).toBeInTheDocument();
     expect(channels.size).toBe(1);
   });
+
+  it("keeps essential task data available when optional profile data is absent", async () => {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <RealtimeOwner />
+        <Consumer label="conta nova" />
+      </QueryClientProvider>,
+    );
+
+    await waitFor(() => expect(screen.getByText("conta nova: Nada por hoje")).toBeInTheDocument());
+  });
 });
