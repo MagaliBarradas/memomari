@@ -16,6 +16,9 @@ describe("accessibility foundation", () => {
     expect(auth).toContain('id="auth-email"');
     expect(auth).toContain('htmlFor="auth-password"');
     expect(auth).toContain('id="auth-password"');
+    expect(auth).toContain('role="alert"');
+    expect(auth).toContain('minLength={mode === "up" ? 8 : undefined}');
+    expect(auth).toContain('window.location.replace("/hoje")');
   });
 
   it("associates the reset label and preserves password autocomplete", () => {

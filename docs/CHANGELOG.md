@@ -41,6 +41,7 @@ Todas as alterações relevantes da versão 2.0 serão registradas aqui.
 - Lint aprovado sem erros após padronização definitiva de LF no Prettier; permanecem 7 avisos não bloqueantes de Fast Refresh.
 - Dependências de build atualizadas para Vite 8.4.5 e Rolldown 1.5.1; dependência direta Zod 3 removida por não ser utilizada.
 - Auditoria npm das dependências de produção aprovada com zero vulnerabilidades.
+- Login corrigido para aceitar senhas válidas de contas existentes, mostrar o erro junto ao formulário e recarregar a sessão antes de abrir a tela Hoje.
 
 ### Conhecido
 

@@ -25,15 +25,18 @@ function AuthPage() {
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
+    setFormError(null);
     try {
       if (mode === "in") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/hoje", replace: true });
+        if (!data.session) throw new Error("Não foi possível iniciar a sessão.");
+        window.location.replace("/hoje");
       } else if (mode === "up") {
         const { data, error } = await supabase.auth.signUp({
           email,
@@ -55,7 +58,9 @@ function AuthPage() {
       }
     } catch (err) {
       const msg = (err as Error).message;
-      toast.error(msg === "Invalid login credentials" ? "Email ou senha incorretos" : msg);
+      const translated = msg === "Invalid login credentials" ? "Email ou senha incorretos" : msg;
+      setFormError(translated);
+      toast.error(translated);
     } finally {
       setLoading(false);
     }
@@ -110,18 +115,32 @@ function AuthPage() {
               <Input
                 id="auth-password"
                 type="password"
-                placeholder="Mínimo de 8 caracteres"
+                placeholder={mode === "up" ? "Mínimo de 8 caracteres" : "Sua senha"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                minLength={8}
+                minLength={mode === "up" ? 8 : undefined}
                 autoComplete={mode === "in" ? "current-password" : "new-password"}
                 className="h-12 rounded-xl"
               />
             </div>
           )}
+          {formError && (
+            <p
+              className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive"
+              role="alert"
+            >
+              {formError}
+            </p>
+          )}
           <Button type="submit" disabled={loading} className="h-12 w-full rounded-full text-base">
-            {mode === "in" ? "Entrar" : mode === "up" ? "Criar conta" : "Enviar link"}
+            {loading
+              ? "Aguarde…"
+              : mode === "in"
+                ? "Entrar"
+                : mode === "up"
+                  ? "Criar conta"
+                  : "Enviar link"}
           </Button>
         </form>
       )}
@@ -131,6 +150,7 @@ function AuthPage() {
             onClick={() => {
               setMode("up");
               setSent(null);
+              setFormError(null);
             }}
           >
             Ainda não tem conta? <span className="text-primary">Criar</span>
@@ -141,12 +161,22 @@ function AuthPage() {
             onClick={() => {
               setMode("in");
               setSent(null);
+              setFormError(null);
             }}
           >
             Já tenho conta
           </button>
         )}
-        {mode === "in" && <button onClick={() => setMode("reset")}>Esqueci a senha</button>}
+        {mode === "in" && (
+          <button
+            onClick={() => {
+              setMode("reset");
+              setFormError(null);
+            }}
+          >
+            Esqueci a senha
+          </button>
+        )}
       </div>
     </div>
   );
