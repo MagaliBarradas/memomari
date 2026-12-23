@@ -3,7 +3,6 @@ import { useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { TaskCard } from "@/components/TaskCard";
 import { TaskSheet } from "@/components/TaskSheet";
-import { Fab } from "./hoje";
 import { useMemoData } from "@/hooks/use-memo-data";
 import { addDays, itemsForDay, toISO, todayISO, WEEKDAYS, type Task } from "@/lib/tasks";
 import { cn } from "@/lib/utils";
@@ -29,7 +28,7 @@ function Semana() {
   const items = data ? itemsForDay(data.tasks, data.occ, sel) : [];
 
   return (
-    <AppShell title="Semana" subtitle="Próximos 7 dias">
+    <AppShell title="Semana" subtitle="Próximos 7 dias" quickAddDate={sel}>
       <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {days.map((d) => {
           const iso = toISO(d);
@@ -68,7 +67,6 @@ function Semana() {
           ))}
         </div>
       )}
-      <Fab onClick={() => { setEditing(null); setOpen(true); }} />
       <TaskSheet open={open} onOpenChange={setOpen} task={editing} lists={data?.lists ?? []} defaultDate={sel} />
     </AppShell>
   );

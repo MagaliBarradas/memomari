@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
+import { PwaStatus } from "@/components/PwaStatus";
 
 function NotFoundComponent() {
   return (
@@ -21,7 +22,10 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-6xl text-primary">404</h1>
         <p className="mt-3 text-muted-foreground">Essa página não existe.</p>
-        <Link to="/" className="mt-6 inline-block rounded-full bg-primary px-5 py-2 text-primary-foreground">
+        <Link
+          to="/"
+          className="mt-6 inline-block rounded-full bg-primary px-5 py-2 text-primary-foreground"
+        >
           Voltar
         </Link>
       </div>
@@ -117,7 +121,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <a className="skip-link" href="#main-content">
+        Pular para o conteúdo
+      </a>
+      <div id="main-content" tabIndex={-1}>
+        <Outlet />
+      </div>
+      <PwaStatus />
       <Toaster position="top-center" />
     </QueryClientProvider>
   );

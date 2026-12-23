@@ -1,0 +1,43 @@
+.mimo-mascot {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.mimo-mascot--small { width: 4rem; height: 4rem; }
+.mimo-mascot--medium { width: 7.5rem; height: 7.5rem; }
+.mimo-mascot--large { width: 11rem; height: 11rem; }
+
+.mimo-mascot__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mimo-mascot__pending {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border: 1px dashed var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-lavender-soft);
+  color: var(--color-muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mimo-mascot--animated {
+  animation: mimo-breathe 3.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes mimo-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-0.15rem) scale(1.015); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mimo-mascot--animated { animation: none; }
+}

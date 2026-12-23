@@ -69,20 +69,53 @@ function AuthPage() {
       ) : (
         <form onSubmit={submit} className="mt-6 space-y-3">
           {mode === "up" && (
-            <Input placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} required className="h-12 rounded-xl" />
+            <div className="space-y-1.5">
+              <label htmlFor="auth-name" className="text-sm font-semibold">
+                Seu nome
+              </label>
+              <Input
+                id="auth-name"
+                placeholder="Como você quer ser chamada?"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                autoComplete="name"
+                className="h-12 rounded-xl"
+              />
+            </div>
           )}
-          <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" className="h-12 rounded-xl" />
-          {mode !== "reset" && (
+          <div className="space-y-1.5">
+            <label htmlFor="auth-email" className="text-sm font-semibold">
+              Email
+            </label>
             <Input
-              type="password"
-              placeholder="Senha (mín. 8 caracteres)"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              id="auth-email"
+              type="email"
+              placeholder="voce@exemplo.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
-              minLength={8}
-              autoComplete={mode === "in" ? "current-password" : "new-password"}
+              autoComplete="email"
               className="h-12 rounded-xl"
             />
+          </div>
+          {mode !== "reset" && (
+            <div className="space-y-1.5">
+              <label htmlFor="auth-password" className="text-sm font-semibold">
+                Senha
+              </label>
+              <Input
+                id="auth-password"
+                type="password"
+                placeholder="Mínimo de 8 caracteres"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                minLength={8}
+                autoComplete={mode === "in" ? "current-password" : "new-password"}
+                className="h-12 rounded-xl"
+              />
+            </div>
           )}
           <Button type="submit" disabled={loading} className="h-12 w-full rounded-full text-base">
             {mode === "in" ? "Entrar" : mode === "up" ? "Criar conta" : "Enviar link"}

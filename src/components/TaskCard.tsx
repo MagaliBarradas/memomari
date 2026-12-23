@@ -16,18 +16,25 @@ export function TaskCard({
   const t = item.task;
   const rec = recurrenceLabel(t);
   return (
-    <div className={cn("card-soft flex items-center gap-3 p-4 transition-opacity", item.done && "opacity-55")}>
+    <div
+      className={cn(
+        "card-soft flex items-center gap-3 p-4 transition-opacity",
+        item.done && "opacity-55",
+      )}
+    >
       <button
-        aria-label={item.done ? "Desmarcar" : "Concluir"}
+        type="button"
+        aria-label={item.done ? `Marcar ${t.title} como pendente` : `Concluir ${t.title}`}
         onClick={() => toggle.mutate(item)}
+        disabled={toggle.isPending}
         className={cn(
-          "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
+          "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 transition-colors disabled:opacity-60",
           item.done ? "border-primary bg-primary text-primary-foreground" : "border-ring",
         )}
       >
         {item.done && <Check className="h-4 w-4" strokeWidth={3} />}
       </button>
-      <button onClick={onEdit} className="min-w-0 flex-1 text-left">
+      <button type="button" onClick={onEdit} className="min-h-11 min-w-0 flex-1 text-left">
         <p className={cn("truncate font-semibold", item.done && "line-through")}>{t.title}</p>
         <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {fmtTime(t.due_time) && (
@@ -53,9 +60,11 @@ export function TaskCard({
       </button>
       {!item.done && (
         <button
-          aria-label="Adiar para amanhã"
+          type="button"
+          aria-label={`Adiar ${t.title} para amanhã`}
           onClick={() => postpone.mutate(item)}
-          className="rounded-full p-2 text-muted-foreground hover:bg-secondary"
+          disabled={postpone.isPending}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary disabled:opacity-60"
         >
           <MoonStar className="h-4 w-4" />
         </button>

@@ -1,0 +1,47 @@
+# Changelog — MemoMari 2.0
+
+Todas as alterações relevantes da versão 2.0 serão registradas aqui.
+
+## Em desenvolvimento — Fase 0
+
+### Adicionado
+
+- Branch local `feature/memomari-v2`.
+- Auditoria de arquitetura, frontend, Supabase/RLS, PWA, acessibilidade e QA.
+- Documentação de roadmap, design system, banco de dados e checklist de qualidade.
+- `.env.example` com apenas os nomes das variáveis necessárias.
+- Regras locais de desenvolvimento seguro em `AGENTS.md`.
+- Tokens visuais da paleta MemoMari, tipografia Nunito e fundação de acessibilidade.
+- Registro tipado e componente acessível `MimoMascot`, sem inventar ilustrações pendentes.
+- Fundação de acessibilidade com labels persistentes, skip link, foco visível e suporte a movimento reduzido.
+- Testes de contrato para os elementos essenciais de acessibilidade.
+- Navegação inferior V2 com Hoje, Listas, ação central, Nós e Mimos.
+- Rotas `/listas` e `/mimos`, baseadas em dados reais e estados transparentes.
+- Criação global de tarefa pelo botão central, reutilizando o formulário existente.
+- Nova organização da tela Hoje com progresso, tarefas atrasadas, pendentes e concluídas usando dados reais.
+- Estados claros de carregamento, erro e dia livre, com ação direta para criar a primeira tarefa.
+- Alvos de toque de 44px e nomes acessíveis nas ações dos cartões de tarefa.
+- Service Worker para recursos estáticos, sem armazenar dados ou respostas do Supabase.
+- Página offline transparente e avisos acessíveis de falta de conexão e nova versão disponível.
+- Cores do manifesto alinhadas aos tokens visuais da versão 2.0.
+- Subscrição realtime centralizada no shell autenticado, evitando canais duplicados entre página e lembretes.
+
+### Segurança
+
+- `.env` adicionado ao `.gitignore`; remoção do rastreamento preparada sem apagar o arquivo local.
+- Riscos de autoria de tarefas, updates de comentários, parceria única e cadastro aberto documentados para migration incremental.
+- Migration local `0002_security_hardening.sql` preparada, sem aplicação no Supabase.
+
+### Verificado
+
+- Build de produção aprovado.
+- TypeScript aprovado.
+- 5 arquivos de teste e 14 testes aprovados.
+- Novas rotas, TypeScript e build de produção validados.
+
+### Conhecido
+
+- Lint bloqueado por conflito CRLF/Prettier no Windows.
+- PWA ainda não possui Service Worker ou push em segundo plano.
+- npm reporta 6 vulnerabilidades; nenhuma atualização forçada aplicada.
+- Package manager ainda precisa ser consolidado entre Bun e npm.

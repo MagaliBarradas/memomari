@@ -31,7 +31,22 @@ function Reset() {
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
       <h1 className="text-3xl">Nova senha</h1>
       <form onSubmit={submit} className="mt-6 space-y-3">
-        <Input type="password" minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Nova senha" className="h-12 rounded-xl" />
+        <div className="space-y-1.5">
+          <label htmlFor="new-password" className="text-sm font-semibold">
+            Nova senha
+          </label>
+          <Input
+            id="new-password"
+            type="password"
+            minLength={8}
+            required
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Mínimo de 8 caracteres"
+            className="h-12 rounded-xl"
+          />
+        </div>
         <Button type="submit" className="h-12 w-full rounded-full">Salvar</Button>
       </form>
     </div>

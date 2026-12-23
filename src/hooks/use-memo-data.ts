@@ -35,8 +35,12 @@ async function fetchAll() {
 }
 
 export function useMemoData() {
+  return useQuery({ queryKey: dataKey, queryFn: fetchAll });
+}
+
+/** Keep one realtime subscription at the authenticated shell level. */
+export function useMemoRealtime() {
   const qc = useQueryClient();
-  const q = useQuery({ queryKey: dataKey, queryFn: fetchAll });
 
   useEffect(() => {
     const ch = supabase
@@ -58,8 +62,6 @@ export function useMemoData() {
       supabase.removeChannel(ch);
     };
   }, [qc]);
-
-  return q;
 }
 
 export function useTaskActions() {

@@ -16,6 +16,8 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedConfigRouteImport } from './routes/_authenticated/config'
 import { Route as AuthenticatedFocoRouteImport } from './routes/_authenticated/foco'
 import { Route as AuthenticatedHojeRouteImport } from './routes/_authenticated/hoje'
+import { Route as AuthenticatedListasRouteImport } from './routes/_authenticated/listas'
+import { Route as AuthenticatedMimosRouteImport } from './routes/_authenticated/mimos'
 import { Route as AuthenticatedNosRouteImport } from './routes/_authenticated/nos'
 import { Route as AuthenticatedSemanaRouteImport } from './routes/_authenticated/semana'
 
@@ -53,6 +55,16 @@ const AuthenticatedHojeRoute = AuthenticatedHojeRouteImport.update({
   path: '/hoje',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedListasRoute = AuthenticatedListasRouteImport.update({
+  id: '/listas',
+  path: '/listas',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMimosRoute = AuthenticatedMimosRouteImport.update({
+  id: '/mimos',
+  path: '/mimos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedNosRoute = AuthenticatedNosRouteImport.update({
   id: '/nos',
   path: '/nos',
@@ -71,6 +83,8 @@ export interface FileRoutesByFullPath {
   '/config': typeof AuthenticatedConfigRoute
   '/foco': typeof AuthenticatedFocoRoute
   '/hoje': typeof AuthenticatedHojeRoute
+  '/listas': typeof AuthenticatedListasRoute
+  '/mimos': typeof AuthenticatedMimosRoute
   '/nos': typeof AuthenticatedNosRoute
   '/semana': typeof AuthenticatedSemanaRoute
 }
@@ -81,6 +95,8 @@ export interface FileRoutesByTo {
   '/config': typeof AuthenticatedConfigRoute
   '/foco': typeof AuthenticatedFocoRoute
   '/hoje': typeof AuthenticatedHojeRoute
+  '/listas': typeof AuthenticatedListasRoute
+  '/mimos': typeof AuthenticatedMimosRoute
   '/nos': typeof AuthenticatedNosRoute
   '/semana': typeof AuthenticatedSemanaRoute
 }
@@ -93,6 +109,8 @@ export interface FileRoutesById {
   '/_authenticated/config': typeof AuthenticatedConfigRoute
   '/_authenticated/foco': typeof AuthenticatedFocoRoute
   '/_authenticated/hoje': typeof AuthenticatedHojeRoute
+  '/_authenticated/listas': typeof AuthenticatedListasRoute
+  '/_authenticated/mimos': typeof AuthenticatedMimosRoute
   '/_authenticated/nos': typeof AuthenticatedNosRoute
   '/_authenticated/semana': typeof AuthenticatedSemanaRoute
 }
@@ -105,6 +123,8 @@ export interface FileRouteTypes {
     | '/config'
     | '/foco'
     | '/hoje'
+    | '/listas'
+    | '/mimos'
     | '/nos'
     | '/semana'
   fileRoutesByTo: FileRoutesByTo
@@ -115,6 +135,8 @@ export interface FileRouteTypes {
     | '/config'
     | '/foco'
     | '/hoje'
+    | '/listas'
+    | '/mimos'
     | '/nos'
     | '/semana'
   id:
@@ -126,6 +148,8 @@ export interface FileRouteTypes {
     | '/_authenticated/config'
     | '/_authenticated/foco'
     | '/_authenticated/hoje'
+    | '/_authenticated/listas'
+    | '/_authenticated/mimos'
     | '/_authenticated/nos'
     | '/_authenticated/semana'
   fileRoutesById: FileRoutesById
@@ -188,6 +212,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHojeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/listas': {
+      id: '/_authenticated/listas'
+      path: '/listas'
+      fullPath: '/listas'
+      preLoaderRoute: typeof AuthenticatedListasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mimos': {
+      id: '/_authenticated/mimos'
+      path: '/mimos'
+      fullPath: '/mimos'
+      preLoaderRoute: typeof AuthenticatedMimosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/nos': {
       id: '/_authenticated/nos'
       path: '/nos'
@@ -209,6 +247,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedConfigRoute: typeof AuthenticatedConfigRoute
   AuthenticatedFocoRoute: typeof AuthenticatedFocoRoute
   AuthenticatedHojeRoute: typeof AuthenticatedHojeRoute
+  AuthenticatedListasRoute: typeof AuthenticatedListasRoute
+  AuthenticatedMimosRoute: typeof AuthenticatedMimosRoute
   AuthenticatedNosRoute: typeof AuthenticatedNosRoute
   AuthenticatedSemanaRoute: typeof AuthenticatedSemanaRoute
 }
@@ -217,6 +257,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedConfigRoute: AuthenticatedConfigRoute,
   AuthenticatedFocoRoute: AuthenticatedFocoRoute,
   AuthenticatedHojeRoute: AuthenticatedHojeRoute,
+  AuthenticatedListasRoute: AuthenticatedListasRoute,
+  AuthenticatedMimosRoute: AuthenticatedMimosRoute,
   AuthenticatedNosRoute: AuthenticatedNosRoute,
   AuthenticatedSemanaRoute: AuthenticatedSemanaRoute,
 }
