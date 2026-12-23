@@ -12,14 +12,14 @@ O MemoMari já possui uma base funcional para autenticação, tarefas, listas pe
 
 - React 19.2, TypeScript 5.8, TanStack Start 1.168 e Router 1.170.
 - React Query 5.101, Vite 8.1, Tailwind CSS 4.2, Radix UI/shadcn e Supabase JS 2.117.
-- Nitro/Cloudflare como alvo de build, configurado pelo pacote Lovable.
+- Nitro como runtime do TanStack Start e build estático para GitHub Pages.
 - Rotas públicas: `/`, `/auth` e `/reset-password`.
 - Rotas autenticadas: `/hoje`, `/semana`, `/nos`, `/foco` e `/config`.
 - Estado remoto centralizado em React Query, sem store global adicional.
 
 ## Gerenciador de pacotes
 
-O repositório original contém `bun.lock` e `bunfig.toml`, indicando Bun. O README orienta npm e a preparação local criou `package-lock.json`. Manter dois lockfiles pode produzir árvores diferentes. A escolha definitiva deve ser validada com o fluxo do Lovable; até lá, nenhuma dependência será atualizada de forma ampla.
+O projeto usa npm e `package-lock.json` como fonte única para instalações reproduzíveis.
 
 ## Funcionalidades confirmadas
 

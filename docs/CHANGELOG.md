@@ -28,6 +28,8 @@ Todas as alterações relevantes da versão 2.0 serão registradas aqui.
 - Publicação estática automatizada no GitHub Pages, com suporte ao subdiretório `/memomari/`.
 - Rotas, redirecionamentos de autenticação e recursos do PWA adaptados ao endereço do GitHub Pages.
 - Fallback `404.html` preparado para abrir rotas internas diretamente no GitHub Pages.
+- Integrações, telemetria, arquivos de configuração e dependências específicas da plataforma anterior removidos.
+- Configuração Vite/TanStack substituída por plugins oficiais e npm consolidado como gerenciador de pacotes.
 
 ### Segurança
 

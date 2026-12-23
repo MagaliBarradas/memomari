@@ -6,7 +6,7 @@ Estados permitidos: **Não iniciado**, **Em desenvolvimento**, **Implementado**,
 | ---- | ------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------- |
 | 0    | Auditoria, branch e documentação      | Testado                | Build, TypeScript, lint e testes aprovados                                                                |
 | 0    | Diagnóstico de segurança/RLS          | Implementado           | Análise local concluída; correções ainda não aplicadas                                                    |
-| 0    | Padronização de package manager       | Aguardando validação   | Bun no repositório; npm no README e ambiente local                                                        |
+| 0    | Padronização de package manager       | Testado                | npm e `package-lock.json` adotados como padrão único                                                      |
 | 0    | Frontend no GitHub Pages              | Pronto para publicação | Workflow e build estático preparados; faltam ativar Pages, secrets e URLs de autenticação no painel       |
 | 1    | Tokens, tipografia e componentes-base | Implementado           | Paleta semântica, Nunito, foco e movimento reduzido                                                       |
 | 1    | Fundação de acessibilidade            | Testado                | Labels, skip link, foco visível e movimento reduzido                                                      |

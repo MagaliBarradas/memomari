@@ -1,6 +1,6 @@
 # GitHub Pages
 
-O frontend do MemoMari é publicado em `https://magalibarradas.github.io/memomari/`. O Supabase/Lovable Cloud permanece como backend nesta etapa.
+O frontend do MemoMari é publicado em `https://magalibarradas.github.io/memomari/`. O Supabase fornece autenticação e banco de dados.
 
 ## Configuração única no GitHub
 
@@ -17,7 +17,3 @@ No painel de autenticação do backend, configure:
 - Redirect URL: `https://magalibarradas.github.io/memomari/**`
 
 Isso permite login, cadastro, confirmação de e-mail e redefinição de senha no novo endereço.
-
-## Desligar a edição pelo Lovable
-
-Depois de confirmar o login no GitHub Pages, abra o projeto no Lovable e use `Mais > Desenvolvimento` para desconectar a sincronização com o GitHub. Não exclua o projeto enquanto o backend ainda estiver hospedado no Lovable Cloud.

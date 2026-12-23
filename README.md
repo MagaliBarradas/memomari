@@ -8,7 +8,7 @@ O desenvolvimento e a publicação do frontend são feitos diretamente neste rep
 
 ## Publicação
 
-O GitHub Actions compila e publica automaticamente o conteúdo da branch `main` no GitHub Pages. O banco de dados e a autenticação continuam no Supabase/Lovable Cloud durante a migração.
+O GitHub Actions compila e publica automaticamente o conteúdo da branch `main` no GitHub Pages. O banco de dados e a autenticação usam Supabase.
 
 Consulte [docs/GITHUB_PAGES.md](docs/GITHUB_PAGES.md) para a configuração inicial e os endereços de autenticação.
 
