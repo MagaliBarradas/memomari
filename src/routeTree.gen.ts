@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedCicloRouteImport } from './routes/_authenticated/ciclo'
 import { Route as AuthenticatedConfigRouteImport } from './routes/_authenticated/config'
 import { Route as AuthenticatedFocoRouteImport } from './routes/_authenticated/foco'
 import { Route as AuthenticatedHojeRouteImport } from './routes/_authenticated/hoje'
@@ -39,6 +40,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCicloRoute = AuthenticatedCicloRouteImport.update({
+  id: '/ciclo',
+  path: '/ciclo',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedConfigRoute = AuthenticatedConfigRouteImport.update({
   id: '/config',
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/ciclo': typeof AuthenticatedCicloRoute
   '/config': typeof AuthenticatedConfigRoute
   '/foco': typeof AuthenticatedFocoRoute
   '/hoje': typeof AuthenticatedHojeRoute
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/ciclo': typeof AuthenticatedCicloRoute
   '/config': typeof AuthenticatedConfigRoute
   '/foco': typeof AuthenticatedFocoRoute
   '/hoje': typeof AuthenticatedHojeRoute
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/ciclo': typeof AuthenticatedCicloRoute
   '/_authenticated/config': typeof AuthenticatedConfigRoute
   '/_authenticated/foco': typeof AuthenticatedFocoRoute
   '/_authenticated/hoje': typeof AuthenticatedHojeRoute
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/ciclo'
     | '/config'
     | '/foco'
     | '/hoje'
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/ciclo'
     | '/config'
     | '/foco'
     | '/hoje'
@@ -145,6 +156,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/reset-password'
+    | '/_authenticated/ciclo'
     | '/_authenticated/config'
     | '/_authenticated/foco'
     | '/_authenticated/hoje'
@@ -190,6 +202,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/ciclo': {
+      id: '/_authenticated/ciclo'
+      path: '/ciclo'
+      fullPath: '/ciclo'
+      preLoaderRoute: typeof AuthenticatedCicloRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/config': {
       id: '/_authenticated/config'
@@ -244,6 +263,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCicloRoute: typeof AuthenticatedCicloRoute
   AuthenticatedConfigRoute: typeof AuthenticatedConfigRoute
   AuthenticatedFocoRoute: typeof AuthenticatedFocoRoute
   AuthenticatedHojeRoute: typeof AuthenticatedHojeRoute
@@ -254,6 +274,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCicloRoute: AuthenticatedCicloRoute,
   AuthenticatedConfigRoute: AuthenticatedConfigRoute,
   AuthenticatedFocoRoute: AuthenticatedFocoRoute,
   AuthenticatedHojeRoute: AuthenticatedHojeRoute,

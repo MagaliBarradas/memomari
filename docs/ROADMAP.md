@@ -14,6 +14,7 @@ Estados permitidos: **Não iniciado**, **Em desenvolvimento**, **Implementado**,
 | 1    | Navegação inferior com ação central   | Testado                | Cinco itens, criação de tarefa e acesso aos ajustes preservado                                            |
 | 1    | Nova tela Hoje                        | Em desenvolvimento     | Dados reais, estados de loading/erro/vazio e grupos de tarefas implementados; aguardando QA visual mobile |
 | 2    | Check-in emocional e necessidades     | Não iniciado           | Privado por padrão e compartilhamento explícito                                                           |
+| 2    | Calendário menstrual                  | Em desenvolvimento     | Marcação privada por conta e dispositivo; previsão de ciclo ainda não implementada                         |
 | 2    | “Hoje me faltam palavras”             | Não iniciado           | Exigir confirmação antes do envio                                                                         |
 | 2    | Respostas e realtime emocional        | Não iniciado           | Depende de migration e RLS específicas                                                                    |
 | 3    | Carteira de Conchinhas                | Não iniciado           | Exige função transacional e idempotência no servidor                                                      |

@@ -33,6 +33,7 @@ Todas as alterações relevantes da versão 2.0 serão registradas aqui.
 - Cinco mascotes oficiais integrados com transparência, texto alternativo e suporte ao caminho do GitHub Pages.
 - Mascotes adicionados às telas de boas-vindas, Hoje, Semana, Nós duas e Mimos.
 - Lembrete automático de hidratação a cada duas horas, das 08h às 22h, com controle por dispositivo e proteção contra avisos duplicados.
+- Calendário menstrual privado por conta e dispositivo, com marcação e desmarcação de múltiplos dias.
 
 ### Segurança
 

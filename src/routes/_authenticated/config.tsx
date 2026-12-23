@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
@@ -201,6 +201,16 @@ function Config() {
             Notificações com o app fechado (push) ainda não estão ativas. A estrutura está pronta e
             será ligada em uma próxima versão, depois de testada no iPhone e no Android.
           </p>
+        </section>
+
+        <section className="card-soft p-5">
+          <p className="font-semibold">Calendário menstrual</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Marque os dias da menstruação em um espaço privado neste dispositivo.
+          </p>
+          <Button asChild variant="secondary" className="mt-4 w-full rounded-full">
+            <Link to="/ciclo">Abrir meu ciclo</Link>
+          </Button>
         </section>
 
         <section className="card-soft p-5 text-sm text-muted-foreground">
