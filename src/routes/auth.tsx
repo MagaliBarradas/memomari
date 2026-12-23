@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { appPath } from "@/lib/base-path";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -36,13 +37,13 @@ function AuthPage() {
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         if (!data.session) throw new Error("Não foi possível iniciar a sessão.");
-        window.location.replace("/hoje");
+        window.location.replace(appPath("/hoje"));
       } else if (mode === "up") {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo: window.location.origin + "/hoje",
+            emailRedirectTo: window.location.origin + appPath("/hoje"),
             data: { display_name: name },
           },
         });
@@ -51,7 +52,7 @@ function AuthPage() {
         else setSent("Enviamos um link de confirmação para o seu email. Abra-o para entrar.");
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + "/reset-password",
+          redirectTo: window.location.origin + appPath("/reset-password"),
         });
         if (error) throw error;
         setSent("Se o email existir, você receberá um link para criar uma nova senha.");
@@ -68,7 +69,7 @@ function AuthPage() {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
-      <img src="/icon-192.png" alt="" width={64} height={64} className="rounded-2xl" />
+      <img src={appPath("/icon-192.png")} alt="" width={64} height={64} className="rounded-2xl" />
       <h1 className="mt-6 text-3xl">
         {mode === "in" ? "Que bom te ver" : mode === "up" ? "Criar conta" : "Recuperar senha"}
       </h1>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { RefreshCw, WifiOff } from "lucide-react";
+import { appPath } from "@/lib/base-path";
 
 export function PwaStatus() {
   const [online, setOnline] = useState(true);
@@ -27,7 +28,7 @@ export function PwaStatus() {
     };
     navigator.serviceWorker.addEventListener("controllerchange", handleControllerChange);
     navigator.serviceWorker
-      .register("/sw.js")
+      .register(appPath("/sw.js"), { scope: appPath("/") })
       .then((registration) => {
         if (registration.waiting) setWaitingWorker(registration.waiting);
         registration.addEventListener("updatefound", () => {

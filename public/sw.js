@@ -1,11 +1,12 @@
 const CACHE_NAME = "memomari-static-v1";
-const OFFLINE_URL = "/offline.html";
+const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, "");
+const OFFLINE_URL = `${BASE_PATH}/offline.html`;
 const PRECACHE = [
   OFFLINE_URL,
-  "/favicon.png",
-  "/apple-touch-icon.png",
-  "/icon-192.png",
-  "/icon-512.png",
+  `${BASE_PATH}/favicon.png`,
+  `${BASE_PATH}/apple-touch-icon.png`,
+  `${BASE_PATH}/icon-192.png`,
+  `${BASE_PATH}/icon-512.png`,
 ];
 
 self.addEventListener("install", (event) => {

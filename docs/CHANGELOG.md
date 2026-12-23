@@ -25,6 +25,9 @@ Todas as alterações relevantes da versão 2.0 serão registradas aqui.
 - Página offline transparente e avisos acessíveis de falta de conexão e nova versão disponível.
 - Cores do manifesto alinhadas aos tokens visuais da versão 2.0.
 - Subscrição realtime centralizada no shell autenticado, evitando canais duplicados entre página e lembretes.
+- Publicação estática automatizada no GitHub Pages, com suporte ao subdiretório `/memomari/`.
+- Rotas, redirecionamentos de autenticação e recursos do PWA adaptados ao endereço do GitHub Pages.
+- Fallback `404.html` preparado para abrir rotas internas diretamente no GitHub Pages.
 
 ### Segurança
 
@@ -43,9 +46,10 @@ Todas as alterações relevantes da versão 2.0 serão registradas aqui.
 - Auditoria npm das dependências de produção aprovada com zero vulnerabilidades.
 - Login corrigido para aceitar senhas válidas de contas existentes, mostrar o erro junto ao formulário e recarregar a sessão antes de abrir a tela Hoje.
 - Carregamento da tela Hoje deixa de ser bloqueado por falhas opcionais de perfil ou parceria e passa a mostrar a causa quando dados essenciais falham.
+- Build estático do GitHub Pages aprovado.
 
 ### Conhecido
 
-- PWA ainda não possui Service Worker ou push em segundo plano.
-- npm reporta 6 vulnerabilidades; nenhuma atualização forçada aplicada.
+- PWA ainda não possui push em segundo plano.
+- Notificações precisam de validação em dispositivos físicos.
 - Package manager ainda precisa ser consolidado entre Bun e npm.

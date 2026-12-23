@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useMemoData } from "@/hooks/use-memo-data";
 import { itemsForDay, todayISO } from "@/lib/tasks";
+import { appPath } from "@/lib/base-path";
 
 /**
  * In-app reminders: while the app is open, alerts when a task's time arrives.
@@ -31,7 +32,7 @@ export function useReminders() {
             try {
               new Notification("MemoMari", {
                 body: `${t} · ${it.task.title}`,
-                icon: "/icon-192.png",
+                icon: appPath("/icon-192.png"),
               });
             } catch {
               /* some mobile browsers only allow notifications via service worker */
